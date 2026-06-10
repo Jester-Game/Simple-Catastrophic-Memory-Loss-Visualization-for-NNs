@@ -96,6 +96,28 @@ python run_experiment.py --epochs 60 --hidden-dim 256
 - Plain SGD. The original EWC paper used different optimizers, which shifts the useful λ range.
 - The class-incremental failure is expected from the literature. The known fix is replay, which would be the natural next module.
 
+## Troubleshooting
+
+**`ModuleNotFoundError: No module named 'numpy.core._multiarray_umath'` or other numpy import crashes inside the venv**
+
+Your shell likely has a global `PYTHONPATH` pointing at another Python install (common with conda/miniforge setups, e.g. PyChrono). `PYTHONPATH` overrides venv isolation, so the venv's Python imports packages compiled for a different Python version. Check and fix:
+
+```bash
+echo $PYTHONPATH        # if this prints anything, that's the problem
+unset PYTHONPATH
+pip install --force-reinstall -r requirements.txt
+```
+
+To fix it permanently, remove the `export PYTHONPATH=...` line from your `~/.zshrc` or `~/.bashrc`.
+
+**pip says "Requirement already satisfied" in a path outside `.venv`**
+
+Same root cause as above. After `unset PYTHONPATH`, the force-reinstall puts real copies inside the venv.
+
+**Running under an active conda env**
+
+Deactivate conda (`conda deactivate`) before activating the venv. Stacking `(base)` under a venv usually works but is the most common source of mixed-interpreter bugs like the one above.
+
 ## References
 
 - Kirkpatrick et al. (2017). Overcoming catastrophic forgetting in neural networks. PNAS.
