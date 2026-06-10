@@ -1,2 +1,0 @@
-# Simple-Catastrophic-Memory-Loss-Visualization-for-NNs
-When a Neural Network learns something new, it more often than not forgets older knowledge. This Repo brings forth a simple visual representation of this invisible wall that blocks continuous learning. This project essentially outputs visuals of a NN learning 5 tasks and shows memory retention. Retention can result based on the type of learning.
