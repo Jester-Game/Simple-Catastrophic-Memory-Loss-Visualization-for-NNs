@@ -102,7 +102,7 @@ catastrophic-forgetting-viz/
   Learning. NeurIPS.
 - Chaudhry et al. (2018). Riemannian Walk for Incremental Learning. ECCV.
 
-## Limitations (stated, not hidden)
+## Simplifications
 
 - 8x8 digits is a toy dataset; chosen deliberately so the entire
   experiment reproduces in ~1 minute on CPU with zero downloads.
